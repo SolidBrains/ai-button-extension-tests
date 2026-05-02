@@ -13,7 +13,8 @@ The test suite follows the **Page Object Model (POM)** pattern with separate val
 ```
 playwrite-tests/
 ├── playwright.config.ts       # Playwright configuration
-├── browserSetup.ts           # Browser setup utilities
+├── config
+│   └── browserSetup.ts       # Browser setup and extension management
 ├── page-objects/             # Page object classes
 │   ├── ButtonCreationPage.ts
 │   ├── MainModal.ts
