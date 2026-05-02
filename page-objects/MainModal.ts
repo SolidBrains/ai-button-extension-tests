@@ -16,9 +16,8 @@ export class MainModal {
     }
 
     async waitPageOpened() {
-        //await this.page.waitForSelector('.create-button');
-        this.locators().createButton.waitFor({ state: 'visible' });
-        expect(this.locators().createButton).toBeVisible();
+        await this.locators().createButton.waitFor({ state: 'visible' });
+        await expect(this.locators().createButton).toBeVisible();
     }
 
     async clickCreateButton() {

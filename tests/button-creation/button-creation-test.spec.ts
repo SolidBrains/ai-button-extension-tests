@@ -1,5 +1,5 @@
 import { test, Page, BrowserContext } from '@playwright/test';
-import launchBrowserWithExtension from '../../browserSetup';
+import launchBrowserWithExtension from '../../config/browserSetup';
 import { PageContainer } from '../../page-objects/PageContainer';
 import { ValidatorContainer } from '../../validators/ValidatorContainer';
 
@@ -21,12 +21,12 @@ test.afterAll(async () => {
 });
 
 
-test.describe.serial ('Floating button suite', () => {
+test.describe.serial('Floating button suite', () => {
 
   const buttonName = 'Translate'
 
   test('Button creation test', async () => {
-    
+
     const buttonDescription = 'Please translate this text to Russian'
     const buttonAiPrompt = 'Translate the following text to Russian, be accurate, precise and concise, here is the text: '
 
@@ -42,18 +42,18 @@ test.describe.serial ('Floating button suite', () => {
     await pages.buttonCreationModal.clickCreateButton()
 
     // assert button is created
-    await validators.mainModalValidator.validateButtonCreated(buttonName) 
-    
+    await validators.mainModalValidator.validateButtonCreated(buttonName)
+
   });
 
 
   test('Wikipedia after text selection', async () => {
-    
+
     const wikiUrl = 'https://en.wikipedia.org/wiki/Adventure_International'
     const locator = '[id="firstHeading"] > .mw-page-title-main'
-   
+
     await page.goto(wikiUrl)
- 
+
     await page.locator(locator).waitFor({ state: 'visible' })
     await pages.actions.selectText(page.locator(locator).first(), 5, 130)
 
